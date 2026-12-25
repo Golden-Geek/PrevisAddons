@@ -39,7 +39,7 @@ type Row = Fragment['rows'][number];
 export default defineExtension({
 	id: 'lab.organic-growth',
 	name: 'Branching Growth Kit',
-	version: '1.0.0',
+	version: '1.0.0-alpha.1',
 	presentation: {
 		author: 'MapGyver',
 		summary: 'Build editable stems with repeatable sections and articulated branches.',
@@ -47,7 +47,7 @@ export default defineExtension({
 		icon: 'assets/icon.png'
 	},
 	assets: ['assets/icon.png'],
-	dependencies: [{ id: 'studio.previs', range: '^0.30.0-alpha.21' }],
+	dependencies: [{ id: 'studio.previs', range: '^0.30.0-alpha.21', source: { kind: 'official' } }],
 	requires: [{ owner: 'studio.previs', id: 'studio.previs.recipe', major: 1 }],
 	contributes: [
 		{

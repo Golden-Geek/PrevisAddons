@@ -142,7 +142,7 @@ function inspect(request: Check['input']): Check['output'] {
 export default defineExtension({
 	id: 'lab.safe-frame',
 	name: 'Safe Frame Check',
-	version: '1.0.0',
+	version: '1.0.0-alpha.1',
 	presentation: {
 		author: 'MapGyver',
 		summary: 'Review camera margins and eye-plane crossings at sampled poses.',
@@ -150,7 +150,7 @@ export default defineExtension({
 		icon: 'assets/icon.png'
 	},
 	assets: ['assets/icon.png'],
-	dependencies: [{ id: 'studio.previs', range: '^0.30.0-alpha.21' }],
+	dependencies: [{ id: 'studio.previs', range: '^0.30.0-alpha.21', source: { kind: 'official' } }],
 	requires: [{ owner: 'studio.previs', id: 'studio.previs.check', major: 1 }],
 	contributes: [
 		{

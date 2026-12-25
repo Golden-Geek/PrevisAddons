@@ -31,7 +31,7 @@ type Row = Fragment['rows'][number];
 export default defineExtension({
 	id: owner,
 	name: 'Mechanism Kit',
-	version: '1.0.0',
+	version: '1.0.0-alpha.1',
 	presentation: {
 		author: 'MapGyver',
 		summary: 'Build hinged panels with named pivots and attachment sockets.',
@@ -39,7 +39,7 @@ export default defineExtension({
 		icon: 'assets/icon.png'
 	},
 	assets: ['assets/icon.png'],
-	dependencies: [{ id: 'studio.previs', range: '^0.30.0-alpha.21' }],
+	dependencies: [{ id: 'studio.previs', range: '^0.30.0-alpha.21', source: { kind: 'official' } }],
 	requires: [{ owner: 'studio.previs', id: 'studio.previs.recipe', major: 1 }],
 	publishes: [
 		{

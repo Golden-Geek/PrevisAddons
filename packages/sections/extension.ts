@@ -3,7 +3,7 @@ import { defineExtension } from '@golden/sdk';
 export default defineExtension({
 	id: 'lab.sections',
 	name: 'Tall Panel Sections',
-	version: '1.0.0',
+	version: '1.0.0-alpha.1',
 	presentation: {
 		author: 'MapGyver',
 		summary: 'Size tall folded sections for the Mechanism Kit.',
@@ -11,7 +11,13 @@ export default defineExtension({
 		icon: 'assets/icon.png'
 	},
 	assets: ['assets/icon.png'],
-	dependencies: [{ id: 'lab.mechanisms', range: '^1.0.0' }],
+	dependencies: [
+		{
+			id: 'lab.mechanisms',
+			range: '^1.0.0-alpha.1',
+			source: { kind: 'git', url: 'https://github.com/Golden-Geek/PrevisMechanisms' }
+		}
+	],
 	requires: [{ owner: 'lab.mechanisms', id: 'lab.mechanisms.profile', major: 1 }],
 	contributes: [
 		{
