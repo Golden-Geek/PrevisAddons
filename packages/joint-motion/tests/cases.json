@@ -1,0 +1,61 @@
+[
+	{
+		"id": "limited-hinge-travel",
+		"contribution": "phase-joints",
+		"input": {
+			"seed": 1,
+			"args": [{ "key": "travel", "kind": "number", "unit": "deg", "value": 55 }],
+			"interval": { "startS": 0, "endS": 1 },
+			"phase": 0,
+			"fps": 4,
+			"targets": [
+				{
+					"handle": "hinge-1",
+					"position": [0, 0, 0],
+					"rotation": [0, 0, 0],
+					"pivot": [0, 0, 0],
+					"scale": 1,
+					"sockets": [],
+					"properties": ["rotation"],
+					"joint": { "key": "panel-hinge", "axis": [0, 1, 0], "minDeg": -20, "maxDeg": 20 }
+				}
+			],
+			"remaining": {
+				"transforms": 0,
+				"drawables": 0,
+				"components": 1,
+				"tracks": 4,
+				"keys": 5,
+				"depth": 0,
+				"instances": 0,
+				"samples": 0
+			}
+		},
+		"expect": {
+			"tracks": [
+				{
+					"kind": "track",
+					"id": "phase-0",
+					"label": "Phased joint",
+					"enabled": true,
+					"target": { "role": "row", "entity": "hinge-1" },
+					"property": "rotation",
+					"space": "local",
+					"interval": { "startS": 0, "endS": 1 },
+					"blend": "add",
+					"loop": false,
+					"channel": "rotation",
+					"unit": "deg",
+					"interpolation": "rotation",
+					"keys": [
+						{ "timeS": 0, "value": [0, 0, 0] },
+						{ "timeS": 0.25, "value": [0, 20, 0] },
+						{ "timeS": 0.5, "value": [0, 0, 0] },
+						{ "timeS": 0.75, "value": [0, -20, 0] },
+						{ "timeS": 1, "value": [0, 0, 0] }
+					]
+				}
+			]
+		}
+	}
+]

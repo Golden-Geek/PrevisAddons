@@ -1,0 +1,88 @@
+[
+	{
+		"id": "portrait-horizontal-overflow",
+		"contribution": "framing",
+		"input": {
+			"args": [],
+			"interval": { "startS": 0, "endS": 1 },
+			"metersPerUnit": 1,
+			"samples": [
+				{
+					"atS": 0.5,
+					"camera": { "eye": [0, 0, 0], "aim": [0, 0, 1], "aspect": 0.5, "fovYDeg": 90 },
+					"targets": [{ "handle": "subject", "bounds": { "center": [0, 0, 3], "size": [2, 1, 2] } }]
+				}
+			],
+			"targets": [{ "handle": "subject", "label": "Subject" }],
+			"goals": [
+				{
+					"key": "screen-margin",
+					"targets": ["subject"],
+					"description": "Safe frame",
+					"margin": 0.1
+				}
+			]
+		},
+		"expect": {
+			"diagnostics": [
+				{
+					"code": "screen-margin",
+					"severity": "warning",
+					"message": "Sampled bounds cross the safe frame.",
+					"targets": ["subject"],
+					"interval": { "startS": 0.5, "endS": 0.5 },
+					"metrics": [
+						{ "key": "horizontal-overflow", "value": 0.2, "unit": "scalar" },
+						{ "key": "vertical-overflow", "value": 0, "unit": "scalar" }
+					],
+					"suggestion": "Widen the frame or reposition the output camera."
+				}
+			]
+		}
+	},
+	{
+		"id": "eye-plane-overrides-frame-overflow",
+		"contribution": "framing",
+		"input": {
+			"args": [],
+			"interval": { "startS": 0, "endS": 1 },
+			"metersPerUnit": 1,
+			"samples": [
+				{
+					"atS": 0.25,
+					"camera": { "eye": [0, 0, 0], "aim": [0, 0, 1], "aspect": 0.5, "fovYDeg": 90 },
+					"targets": [{ "handle": "subject", "bounds": { "center": [0, 0, 3], "size": [2, 1, 2] } }]
+				},
+				{
+					"atS": 0.75,
+					"camera": { "eye": [0, 0, 0], "aim": [0, 0, 1], "aspect": 0.5, "fovYDeg": 90 },
+					"targets": [
+						{ "handle": "subject", "bounds": { "center": [0, 0, 0.5], "size": [2, 1, 2] } }
+					]
+				}
+			],
+			"targets": [{ "handle": "subject", "label": "Subject" }],
+			"goals": [
+				{
+					"key": "screen-margin",
+					"targets": ["subject"],
+					"description": "Safe frame",
+					"margin": 0.1
+				}
+			]
+		},
+		"expect": {
+			"diagnostics": [
+				{
+					"code": "eye-plane",
+					"severity": "warning",
+					"message": "Sampled bounds cross or sit behind the eye plane.",
+					"targets": ["subject"],
+					"interval": { "startS": 0.75, "endS": 0.75 },
+					"metrics": [{ "key": "nearest-depth", "value": -0.5, "unit": "m" }],
+					"suggestion": "Move the camera back or aim at the selected subject."
+				}
+			]
+		}
+	}
+]

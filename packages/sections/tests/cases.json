@@ -1,0 +1,14 @@
+[
+	{
+		"id": "two-metre-panel",
+		"contribution": "tall",
+		"input": { "widthM": 2 },
+		"expect": { "heightM": 3, "thicknessM": 0.04 }
+	},
+	{
+		"id": "minimum-fold",
+		"contribution": "tall",
+		"input": { "widthM": 0.25 },
+		"expect": { "heightM": 0.375, "thicknessM": 0.012 }
+	}
+]
