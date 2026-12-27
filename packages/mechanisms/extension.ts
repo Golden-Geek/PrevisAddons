@@ -3,6 +3,14 @@ import { resolveArguments } from './arguments.ts';
 
 const owner = 'lab.mechanisms';
 const profile = 'lab.mechanisms.profile@1';
+const sectionProfile = {
+	kind: 'enum',
+	key: 'profile',
+	label: 'Section profile',
+	required: false,
+	choices: ['standard', 'tall-folded'],
+	default: 'standard'
+} as const;
 const inputs = [
 	{
 		kind: 'number',
@@ -23,18 +31,19 @@ const inputs = [
 		min: 1,
 		max: 3,
 		default: 1
-	}
+	},
+	sectionProfile
 ] as const;
 type Fragment = FeatureContracts['studio.previs.recipe@1']['output'];
 type Row = Fragment['rows'][number];
 
 export default defineExtension({
 	id: owner,
-	name: 'Mechanism Kit',
-	version: '1.0.0-alpha.1',
+	name: 'Previs - Mechanism Kit',
+	version: '1.0.0-alpha.2',
 	presentation: {
 		author: 'MapGyver',
-		summary: 'Build hinged panels with named pivots and attachment sockets.',
+		summary: 'Build hinged panels with standard or tall folded sections, pivots, and sockets.',
 		tags: ['Previsualization', 'Mechanical', 'Recipes'],
 		icon: 'assets/icon.png'
 	},
@@ -77,14 +86,14 @@ export default defineExtension({
 			children: [{ input: 'section', contract: profile }],
 			data: {
 				label: 'Hinged panel bank',
-				summary: 'A mounting rail with up to three separately pivoted panels and tip sockets.',
+				summary: 'Up to three hinged panels with tip sockets and a standard or tall folded section.',
 				capabilities: ['hinge', 'panel', 'mechanical'],
-				search: ['panels', 'rail', 'pivot'],
+				search: ['panels', 'rail', 'pivot', 'tall', 'folded'],
 				inputs,
 				outputs: ['entity', 'surface', 'socket', 'joint', 'control'],
 				attachments: [{ key: 'tip-1', label: 'First panel tip' }],
 				requires: [],
-				estimate: { transforms: 7, drawables: 3, components: 13, tracks: 0, keys: 0 }
+				estimate: { transforms: 7, drawables: 3, components: 14, tracks: 0, keys: 0 }
 			}
 		}
 	],
@@ -93,23 +102,26 @@ export default defineExtension({
 			const args = resolveArguments(inputs, request.args, request.references);
 			const width = args.get('width');
 			const panels = args.get('panels');
-			if (width?.kind !== 'number' || panels?.kind !== 'integer')
-				throw Error('Expected panel width and count');
+			const preset = args.get(sectionProfile.key);
+			if (width?.kind !== 'number' || panels?.kind !== 'integer' || preset?.kind !== 'enum')
+				throw Error('Expected panel width, count, and section profile');
 			const count = panels.value;
 			const { remaining } = request;
 			if (
 				remaining.transforms < 1 + 2 * count ||
 				remaining.drawables < count ||
-				remaining.components < 4 + 3 * count ||
+				remaining.components < 5 + 3 * count ||
 				remaining.depth < 3
 			)
 				throw Error('Insufficient allowance for the panel bank');
 
 			const selected = children.selected('section');
-			const section =
-				selected === null
-					? { heightM: 2, thicknessM: 0.06 }
-					: await children.invoke('section', selected, { widthM: width.value });
+			let section = { heightM: 2, thicknessM: 0.06 };
+			if (selected !== null) {
+				section = await children.invoke('section', selected, { widthM: width.value });
+			} else if (preset.value === 'tall-folded') {
+				section = { heightM: 1.5 * width.value, thicknessM: Math.max(0.012, width.value / 50) };
+			}
 			const dimensions = [width.value, section.heightM, section.thicknessM];
 			const rows: Row[] = [
 				{
@@ -154,6 +166,14 @@ export default defineExtension({
 					enabled: true,
 					input: { kind: 'integer', unit: 'scalar', min: 1, max: 3, value: count },
 					binding: { mode: 'rebuild', argument: 'panels' }
+				},
+				{
+					kind: 'control',
+					id: sectionProfile.key,
+					label: sectionProfile.label,
+					enabled: true,
+					input: { kind: 'enum', choices: [...sectionProfile.choices], value: preset.value },
+					binding: { mode: 'rebuild', argument: sectionProfile.key }
 				}
 			];
 			for (let i = 1; i <= count; i++) {

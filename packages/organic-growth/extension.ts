@@ -38,8 +38,8 @@ type Row = Fragment['rows'][number];
 
 export default defineExtension({
 	id: 'lab.organic-growth',
-	name: 'Branching Growth Kit',
-	version: '1.0.0-alpha.1',
+	name: 'Previs - Branching Growth Kit',
+	version: '1.0.0-alpha.2',
 	presentation: {
 		author: 'MapGyver',
 		summary: 'Build editable stems with repeatable sections and articulated branches.',

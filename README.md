@@ -1,18 +1,15 @@
 # Previs Add-ons
 
-These packages add recipes, motion and a framing check to a Previs Scene in MapGyver. Open **Scene tools** on a Previs Scene and choose **Compose with providers**.
+These optional packages add recipes, motion and a framing check to a Previs Scene in MapGyver. Use **Generate with AI** on the Previs media row and describe the recipe, motion or framing you want to use.
 
 | Package | Adds |
 | --- | --- |
-| Mechanism Kit | A bank of editable panels with individual pivots and tip sockets |
-| Tall Panel Sections | A selectable profile for the Mechanism Kit |
-| Branching Growth Kit | A repeatable stem and branches with tip sockets and local pivots |
-| Phased Joint Motion | Staggered motion on declared joints, limited to each joint's range |
-| Safe Frame Check | Horizontal and vertical margin checks and eye-plane diagnostics |
+| Previs - Mechanism Kit | A bank of editable panels with individual pivots, tip sockets and standard or tall folded sections |
+| Previs - Branching Growth Kit | A repeatable stem and branches with tip sockets and local pivots |
+| Previs - Phased Joint Motion | Staggered motion on declared joints, limited to each joint's range |
+| Previs - Safe Frame Check | Horizontal and vertical margin checks and eye-plane diagnostics |
 
-Each package builds in its own author directory from the host SDK and publisher exports. The Mechanism Kit uses a 2 m high, 0.06 m thick section by default. Tall Panel Sections supplies a different profile when explicitly selected. The section package depends on the kit, which depends on Previs.
-
-The `1.0.0-alpha.1` qualification packages use the MapGyver staging catalog for Previs. Tall Panel Sections uses the explicit [Mechanism Kit Git source](https://github.com/Golden-Geek/PrevisMechanisms), and its archive is published through the [Tall Panel Sections Git source](https://github.com/Golden-Geek/PrevisSections). The organic, motion and framing archives are listed individually in the staging catalog from this repository's release.
+Mechanism Kit uses a 2 m high, 0.06 m thick section by default. Ask for tall folded panels or set the assembly's **Section profile** control to `tall-folded` and rebuild. The tall profile is built into Mechanism Kit. An explicitly selected external profile takes precedence. [Tall Panel Sections 1.0.0-alpha.1](https://github.com/Golden-Geek/PrevisSections/releases/tag/v1.0.0-alpha.1) remains available for projects that saved its provider selection.
 
 ## Pack
 
@@ -22,4 +19,4 @@ Use the Golden author tool and the SDK export from the MapGyver build you target
 node tools/pack.mjs mechanisms <golden-cli> <host-sdk.json> <previs.golden-extension> <previs-sdk-directory> <output.golden-extension>
 ```
 
-Replace `mechanisms` with the package directory name. For `sections`, pass the packed Mechanism Kit as the final argument. This uses the kit archive to derive the profile contract. The wrapper runs each package's Golden author tests when present.
+Replace `mechanisms` with `organic-growth`, `joint-motion` or `safe-frame` to pack the other add-ons. The wrapper runs each package's Golden author tests when present. To build the legacy `sections` fixture, pass the packed Mechanism Kit as the final argument.
