@@ -40,7 +40,7 @@ type Row = Fragment['rows'][number];
 export default defineExtension({
 	id: owner,
 	name: 'Previs - Mechanism Kit',
-	version: '1.0.0-alpha.2',
+	version: '1.0.0-alpha.3',
 	presentation: {
 		author: 'MapGyver',
 		summary: 'Build hinged panels with standard or tall folded sections, pivots, and sockets.',

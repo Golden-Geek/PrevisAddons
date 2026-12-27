@@ -142,7 +142,7 @@ function inspect(request: Check['input']): Check['output'] {
 export default defineExtension({
 	id: 'lab.safe-frame',
 	name: 'Previs - Safe Frame Check',
-	version: '1.0.0-alpha.2',
+	version: '1.0.0-alpha.3',
 	presentation: {
 		author: 'MapGyver',
 		summary: 'Review camera margins and eye-plane crossings at sampled poses.',

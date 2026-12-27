@@ -104,7 +104,7 @@ function phased(request: Motion['input']): Motion['output'] {
 export default defineExtension({
 	id: 'lab.joint-motion',
 	name: 'Previs - Phased Joint Motion',
-	version: '1.0.0-alpha.2',
+	version: '1.0.0-alpha.3',
 	presentation: {
 		author: 'MapGyver',
 		summary: 'Animate declared joints with limited travel and staggered phase.',
